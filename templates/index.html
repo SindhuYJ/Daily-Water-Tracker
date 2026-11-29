@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Water Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body data-water-consumed="{{ water_consumed }}">
+
+<div class="container">
+
+    <header>
+        <h1>💧 Daily Water Tracker</h1>
+        <p>Every sip counts towards a healthier you!</p>
+    </header>
+
+    <div class="card">
+        <h2>🎯 Set Your Daily Water Goal</h2>
+        <p>Choose your personal hydration target in litres.</p>
+
+        <br>
+
+        <div class="goal-input">
+            <input type="number" id="goalInput"
+                   min="2" max="10" step="0.5" value="2"
+                   placeholder="Enter litres">
+            <button onclick="setGoal()">Set Goal</button>
+        </div>
+        <p id="goalMessage">Your starting goal is 2 litres.</p>
+    </div>
+
+    <div class="card">
+        <h2>🌊 Your Hydration Progress</h2>
+        <div class="water-animation">💧</div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3 id="consumed">0 ml</h3>
+                <p>Water Consumed</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="remaining">2000 ml</h3>
+                <p>Remaining</p>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div id="progress"></div>
+        </div>
+
+        <p id="percentage">0%</p>
+
+        <div id="message">
+            💧 Your hydration journey starts here!
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🥤 Add Your Water Intake</h2>
+
+        <div class="water-buttons">
+            <button onclick="addWater(250)">+250 ml</button>
+            <button onclick="addWater(500)">+500 ml</button>
+            <button onclick="addWater(750)">+750 ml</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<div class="card">
+    <h2>📅 Your Water Intake History</h2>
+
+    {% if history %}
+        <table style="width: 100%; text-align: left; border-spacing: 0 12px;">
+            <tr>
+                <th>Date</th>
+                <th>Water Consumed</th>
+            </tr>
+
+            {% for day in history %}
+            <tr>
+                <td>{{ day[0] }}</td>
+                <td>{{ day[1] }} ml</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No water history yet. Start tracking today! 💧</p>
+    {% endif %}
+</div>
+<div class="card">
+    <h2>📊 Your Weekly Hydration Report</h2>
+    <div class="card">
+    <h2>🏆 Your Weekly Hydration Summary</h2>
+
+    <div class="stats">
+        <div class="stat-box">
+            <h3>{{ weekly_total }} ml</h3>
+            <p>Total Water</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>{{ daily_average }} ml</h3>
+            <p>Average per recorded day</p>
+        </div>
+    </div>
+
+    {% if best_day %}
+        <p>🌟 Best day: {{ best_day[0] }} — {{ best_day[1] }} ml</p>
+    {% else %}
+        <p>Start tracking to discover your best hydration day!</p>
+    {% endif %}
+</div>
+    <p>See your water consumption for the last 7 recorded days.</p>
+
+    {% for day in history %}
+    <div style="margin: 18px 0;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 7px;">
+            <strong>{{ day[0] }}</strong>
+            <strong>{{ day[1] }} ml</strong>
+        </div>
+
+        <div class="progress-container">
+            <div style="height: 100%; width: {{ [day[1] / 4000 * 100, 100]|min }}%; background: linear-gradient(90deg, #19b5d2, #087eae); border-radius: 20px;">
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>Start tracking your water intake to see your weekly report! 💧</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>
